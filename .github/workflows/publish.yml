@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install ShellCheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
@@ -36,7 +36,7 @@ jobs:
         php: ['8.3', '8.4', '8.5']
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build and smoke PHP ${{ matrix.php }}
         run: make test PHP_VERSION=${{ matrix.php }}
@@ -58,7 +58,7 @@ jobs:
         php: ['8.3', '8.4', '8.5']
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
