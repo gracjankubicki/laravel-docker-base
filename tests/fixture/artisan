@@ -1,0 +1,31 @@
+#!/usr/local/bin/php
+<?php
+
+declare(strict_types=1);
+
+$command = $argv[1] ?? '';
+
+if (! in_array($command, ['queue:work', 'schedule:work'], true)) {
+    fwrite(STDERR, "Unsupported fixture command: {$command}\n");
+    exit(64);
+}
+
+$running = true;
+
+pcntl_async_signals(true);
+pcntl_signal(SIGTERM, static function () use (&$running, $command): void {
+    fwrite(STDOUT, "{$command} received SIGTERM\n");
+    $running = false;
+});
+pcntl_signal(SIGINT, static function () use (&$running, $command): void {
+    fwrite(STDOUT, "{$command} received SIGINT\n");
+    $running = false;
+});
+
+fwrite(STDOUT, "{$command} started\n");
+
+while ($running) {
+    usleep(100_000);
+}
+
+fwrite(STDOUT, "{$command} stopped gracefully\n");
